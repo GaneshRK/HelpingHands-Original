@@ -1,0 +1,91 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="auth-container">
+
+    <!-- 🔷 LEFT -->
+    <div class="auth-left fade-up">
+
+        <div class="logo-box">
+            <img src="{% static 'img/logo.png' %}" alt="logo">
+        </div>
+
+    </div>
+    <!-- 🔶 RIGHT -->
+    <div class="auth-right fade-up">
+
+        <div class="form-box">
+
+            <!-- 🔁 SWITCH -->
+            <div class="switch">
+                <button id="loginBtn" class="active" onclick="showLogin()">Login</button>
+                <button id="registerBtn" onclick="showRegister()">Register</button>
+            </div>
+            <div class="form-header fade-up">
+                <h2 id="formTitle">Welcome Back</h2>
+                <p id="formSub">Login to continue your journey</p>
+            </div>
+            <!-- 🔐 LOGIN -->
+            <form id="loginForm" method="POST" action="{% url 'accounts:login' %}" class="fade-right">
+                {% csrf_token %}
+                {{ login_form.username }}
+                {{ login_form.password }}
+                <button class="btn-premium primary-btn">Login</button>
+                <p class="switch-text">
+                    New User? <span onclick="showRegister()">Create account</span>
+                </p>
+                <p class="switch-text">
+                    Admin Login? <a href="/admin" class="admin-link">Admin</a>
+                </p>
+            </form>
+
+            <!-- 📝 REGISTER -->
+            <form id="registerForm" class="hidden fade-left" method="POST" action="{% url 'accounts:register' %}">
+                {% csrf_token %}
+                <div class="form-scroll">   <!-- 👈 ADD THIS -->
+                    {{ register_form.name }}
+                    {{ register_form.username }}
+                    {{ register_form.email }}
+                    {{ register_form.dob }}
+                    {{ register_form.password1 }}
+                    {{ register_form.password2 }}
+                </div>
+
+                <button class="btn-premium primary-btn">Register</button>
+                <p class="switch-text">
+                    Already have an account? <span onclick="showLogin()">Login</span>
+                </p>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.getElementById('registerForm').classList.add('hidden');
+
+    document.getElementById('loginBtn').classList.add('active');
+    document.getElementById('registerBtn').classList.remove('active');
+
+    document.getElementById('formTitle').innerText = "Welcome Back";
+    document.getElementById('formSub').innerText = "Login to continue your journey";
+}
+
+function showRegister() {
+    document.getElementById('registerForm').classList.remove('hidden');
+    document.getElementById('loginForm').classList.add('hidden');
+
+    document.getElementById('registerBtn').classList.add('active');
+    document.getElementById('loginBtn').classList.remove('active');
+
+    document.getElementById('formTitle').innerText = "Create Account";
+    document.getElementById('formSub').innerText = "Start your journey with us";
+}
+</script>
+
+{% endblock %}

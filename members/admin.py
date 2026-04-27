@@ -1,0 +1,7 @@
+from django.contrib import admin
+from .models import Member
+
+@admin.register(Member)
+class MemberAdmin(admin.ModelAdmin):
+    list_display = ('name', 'position')
+    search_fields = ('name', 'position')

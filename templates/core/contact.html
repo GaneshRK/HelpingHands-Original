@@ -1,0 +1,55 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="contact-wrapper">
+
+    <!-- 🌟 TITLE -->
+    <h1 class="page-title">Contact Us</h1>
+    <div class="section-divider"></div>
+    <p class="page-desc center">We’re here to help. Reach out anytime.</p>
+
+    <div class="contact-container">
+
+        <!-- 💎 FORM -->
+        <div class="contact-card">
+
+            <h3 class="card-subtitle">Send a Message</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.name }}
+                {{ form.email }}
+                {{ form.subject }}
+                {{ form.body }}
+
+                <button class="btn-premium">Send Message</button>
+            </form>
+
+        </div>
+
+        <!-- 📞 SIDE INFO -->
+        <div class="contact-info">
+
+            <div class="info-card">
+                <h4 class="card-subtitle">Email</h4>
+                <p>support@helpinghands.com</p>
+            </div>
+
+            <div class="info-card">
+                <h4 class="card-subtitle">Phone</h4>
+                <p>+91 98765 43210</p>
+            </div>
+
+            <div class="info-card">
+                <h4 class="card-subtitle">Location</h4>
+                <p>Tamil Nadu, India</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

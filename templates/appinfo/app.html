@@ -1,0 +1,129 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="app-section">
+
+    <!-- NAME -->
+    <h1 class="page-title">{{ app.name }}</h1>
+    <div class="section-divider"></div>
+    <!-- DESCRIPTION 1 -->
+    <p class="page-desc">
+        {{ app.description1 }}
+    </p>
+
+    <div class="app-gallery-wrapper fade-up">
+        <div class="app-gallery-track">
+
+            {% for img in app.screenshots.all %}
+                <img src="{{ img.image.url }}">
+            {% endfor %}
+
+            <!-- 🔁 DUPLICATE FOR LOOP EFFECT -->
+            {% for img in app.screenshots.all %}
+                <img src="{{ img.image.url }}">
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- DESCRIPTION 2 -->
+    <p class="app-desc2">
+        {{ app.description2 }}
+    </p>
+
+    <!-- FEATURES -->
+    <div class="features">
+
+        <div class="feature-box fade-up">
+            <h3 class="card-subtitle">✨ Experience</h3>
+            <p>Clean interface. Instant response. Zero distractions.</p>
+        </div>
+
+        <div class="feature-box fade-up">
+            <h3 class="card-subtitle">🎛 Control</h3>
+            <p>Monitor gestures. Adjust settings. Stay in control.</p>
+        </div>
+
+        <div class="feature-box fade-up">
+            <h3 class="card-subtitle">🔗 Connection</h3>
+            <p>Fast, stable, seamless pairing.</p>
+        </div>
+
+    </div>
+
+    <!-- DOWNLOAD -->
+    <div class="app-buttons">
+
+        <a href="#" class="download-btn btn-premium primary-btn">
+            Download App
+        </a>
+
+        <a href="#" class="download-btn btn-premium outline-btn">
+            Playstore
+        </a>
+
+    </div>
+
+</div>
+<!-- 👥 BOARD OF MEMBERS -->
+<div class="members-section fade-up">
+
+    <h2 class="page-title">Board of Members</h2>
+    <div class="section-divider"></div>
+
+    <div class="curve-members" id="curveMembers">
+
+        {% for m in members %}
+            <a href="{% url 'members:member_detail' m.id %}" class="member-card">
+                <img src="{{ m.image.url }}">
+                <h4 style="margin-top: 10px;">{{ m.name }}</h4>
+                <p>{{ m.position }}</p>
+            </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+<script>
+const container = document.getElementById("curveMembers");
+let position = 0;
+
+function animate() {
+    const cards = container.children;
+    const total = cards.length;
+
+    position += window.innerWidth < 900 ? 0.002 : 0.004;
+
+    for (let i = 0; i < total; i++) {
+
+        let raw = i - position;
+        let x = ((raw % total) + total) % total;
+        let offset = x - total / 2;
+
+        let cardWidth = 180;
+        let gap = 40;
+
+        let spread = cardWidth + gap;
+        if (window.innerWidth > 900) spread += 40;
+
+        let translateX = offset * spread;
+
+        let rotateY = offset * (window.innerWidth < 900 ? 6 : 12);
+
+        let scale = 1 - Math.abs(offset) * 0.15;
+        scale = Math.max(scale, 0.75);
+
+        cards[i].style.transform = `
+            translateX(${translateX}px)
+            rotateY(${rotateY}deg)
+            scale(${scale})
+        `;
+
+        cards[i].style.zIndex = 1000 - Math.abs(offset);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="member-wrapper">
+
+    <div class="member-card-ui fade-up">
+
+        <!-- 🔷 LEFT CONTENT -->
+        <div class="member-content fade-left">
+            <h1>{{ member.name }}</h1>
+            <h3>{{ member.position }}</h3>
+
+            <p>{{ member.description }}</p>
+
+            <!-- 🔗 SOCIAL LINKS -->
+            <div class="social-links">
+
+                {% if member.linkedin %}
+                    <a href="{{ member.linkedin }}" target="_blank">
+                        🔗 LinkedIn
+                    </a>
+                {% endif %}
+
+                {% if member.instagram %}
+                    <a href="{{ member.instagram }}" target="_blank">
+                        📸 Instagram
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- 🔶 RIGHT IMAGE -->
+        <div class="member-image fade-right float">
+            <img src="{{ member.image.url }}" alt="{{ member.name }}">
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

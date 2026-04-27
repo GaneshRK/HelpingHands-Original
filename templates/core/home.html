@@ -1,0 +1,36 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="hero">
+
+    <!-- LEFT -->
+    <div class="hero-left fade-up ">
+        <h1 class="fade-up delay-1">
+            Beyond Limitations<br>          
+            Into Possibilities.
+        </h1>
+
+        <p class="fade-up delay-2">
+            Assistive technology designed for care, independence and everyday life.
+        </p>
+
+        <div class="hero-buttons fade-up delay-3">
+            <a href="{% url 'products:product_page' %}" class="btn-premium primary-btn">
+                Explore Product
+            </a>
+
+            <a href="{% url 'core:about' %}" class="btn-premium outline-btn">
+                About Us
+            </a>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right scale-in float">
+        <img src="{% static 'img/logo.png' %}" alt="product">
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="product-wrapper">
+
+    <div class="product-container">
+
+        <!-- LEFT -->
+        <div class="left fade-left">
+
+            <h1 class="page-title">{{ product.name }}</h1>
+
+            <!-- MAIN IMAGE -->
+            <img id="mainImage" src="{{ product.main_image.url }}" class="main-img">
+
+            <!-- GALLERY -->
+            <div class="gallery">
+                {% for img in product.images.all %}
+                    <img src="{{ img.image.url }}" onclick="changeImage(this)">
+                {% endfor %}
+            </div>
+
+            <!-- BRIEF -->
+            <p class="product-brief">
+                {{ product.description }}
+            </p>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right fade-right">
+
+            <div class="box">
+                <h3 class="card-subtitle">PRODUCT DESCRIPTION</h3>
+                <p>{{ product.description1 }}</p>
+            </div>
+
+            <div class="box">
+                <h3 class="card-subtitle">FEATURES & BENEFITS</h3>
+                <p>{{ product.features }}</p>
+            </div>
+
+            <div class="box">
+                <h3 class="card-subtitle">WHO CAN USE</h3>
+                <p>{{ product.who_can_use }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 🔥 FULL WIDTH BUTTONS -->
+    <div class="product-actions fade-up">
+            <a href="#" class="btn-premium primary-btn">
+                Buy Now
+            </a>
+
+            <a href="{% url 'appinfo:app_page' %}" class="btn-premium outline-btn">
+                App
+            </a>
+        </div>
+
+</div>
+
+<script>
+function changeImage(img) {
+    document.getElementById("mainImage").src = img.src;
+}
+</script>
+
+{% endblock %}

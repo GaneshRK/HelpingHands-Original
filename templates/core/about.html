@@ -1,0 +1,83 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- 💎 CARDS -->
+<div class="about-section">
+
+    <div class="about-grid-custom">
+
+        <!-- ABOUT (CENTER TOP) -->
+        <div class="about-card about-main fade-up delay-4">
+            <h3 class="card-subtitle">ABOUT US</h3>
+            <p>
+                We build technology that supports life.
+                Beyond innovation, beyond devices.
+                Helping Hands is focused on
+                assistive and care-driven solutions.
+                Designed to support independence.
+                Built to improve everyday living.
+                Where technology becomes support,
+                and support becomes empowerment.
+            </p>
+        </div>
+
+        <!-- LOGO (CENTER BOTTOM) -->
+        <div class="about-logo parallax fade-up delay-4">
+            <img src="{% static 'img/logo.png' %}" alt="logo">
+        </div>
+
+        <!-- LEFT COLUMN -->
+        <div class="about-card who fade-left delay-4">
+            <h3 class="card-subtitle">👥 WHO WE ARE</h3>
+            <p>A team driven by impact.
+            Engineers, designers, problem-solvers.
+            United by a shared vision—
+            technology should care, not just function.
+            We build with purpose.
+            We design with empathy.
+            Human-centered. Future-focused.</p>
+        </div>
+
+        <div class="about-card what fade-left delay-4">
+            <h3 class="card-subtitle">⚙️ WHAT WE DO</h3>
+            <p>We create assistive solutions
+                for real-world challenges.
+                From communication to care,
+                every system is thoughtfully designed.
+                We combine intelligence with usability.
+                Supporting individuals in daily life.
+                Making independence possible.
+            </p>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="about-card how fade-right delay-4 ">
+            <h3 class="card-subtitle">🔄 HOW IT WORKS</h3>
+            <p>Every movement is captured.
+                Every signal is understood.
+                Sensors track user interaction.
+                AI interprets with precision.
+                Output is delivered instantly—
+                as clear, usable feedback.
+                Seamless. Adaptive. Reliable.
+            </p>
+        </div>
+
+        <div class="about-card why fade-right delay-4">
+            <h3 class="card-subtitle">💎 WHY CHOOSE US</h3>
+            <p>Built for real human needs.
+                Designed for everyday reliability.
+                Simplicity in every interaction.
+                Intelligence in every response.
+                Focused on care and accessibility.
+                Ready for real-world impact.
+                Created to truly support.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
